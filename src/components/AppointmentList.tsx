@@ -13,14 +13,14 @@ export function AppointmentList(props: Props) {
   if (list.length === 0) {
     return (
       <div className="list-empty">
-        <p>No appointments yet.</p>
+        <p>Nenhum agendamento ainda.</p>
       </div>
     )
   }
 
   return (
     <div className="list">
-      <h2>Appointments</h2>
+      <h2>Agendamentos</h2>
       <ul>
         {list.map((item) => {
           const dateParts = item.date.split('-')
@@ -32,12 +32,12 @@ export function AppointmentList(props: Props) {
                 <strong>{item.clientName}</strong>
                 <p>{item.service}</p>
                 <p>
-                  {formattedDate} at {item.time}
+                  {formattedDate} às {item.time}
                 </p>
                 {item.notes && <p className="notes">{item.notes}</p>}
               </div>
               <button type="button" onClick={() => onRemove(item.id)}>
-                Remove
+                Remover
               </button>
             </li>
           )

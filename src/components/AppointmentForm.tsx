@@ -6,13 +6,13 @@ interface Props {
 }
 
 const SERVICES = [
-  'Haircut',
-  'Beard',
-  'Haircut + Beard',
-  'Coloring',
-  'Hydration',
-  'Blow dry',
-  'Other',
+  'Corte de cabelo',
+  'Barba',
+  'Corte + Barba',
+  'Coloração',
+  'Hidratação',
+  'Escova',
+  'Outro',
 ]
 
 export function AppointmentForm(props: Props) {
@@ -33,7 +33,7 @@ export function AppointmentForm(props: Props) {
     const appointmentDateTime = new Date(date + 'T' + time)
     const nowSubmit = new Date()
     if (appointmentDateTime.getTime() <= nowSubmit.getTime()) {
-      setDateError('Date and time cannot be in the past.')
+      setDateError('A data e o horário não podem ser anteriores ao momento atual.')
       return
     }
     setDateError('')
@@ -47,10 +47,10 @@ export function AppointmentForm(props: Props) {
 
   return (
     <form className="form" onSubmit={handleSubmit}>
-      <h2>New appointment</h2>
+      <h2>Novo agendamento</h2>
 
       <div>
-        <label>Client name</label>
+        <label>Nome do cliente</label>
         <input
           type="text"
           value={clientName}
@@ -60,7 +60,7 @@ export function AppointmentForm(props: Props) {
       </div>
 
       <div>
-        <label>Service</label>
+        <label>Serviço</label>
         <select value={service} onChange={(e) => setService(e.target.value)}>
           {SERVICES.map((s) => (
             <option key={s} value={s}>
@@ -71,7 +71,7 @@ export function AppointmentForm(props: Props) {
       </div>
 
       <div>
-        <label>Date</label>
+        <label>Data</label>
         <input
           type="date"
           value={date}
@@ -86,7 +86,7 @@ export function AppointmentForm(props: Props) {
       </div>
 
       <div>
-        <label>Time</label>
+        <label>Horário</label>
         <input
           type="time"
           value={time}
@@ -100,14 +100,14 @@ export function AppointmentForm(props: Props) {
       </div>
 
       <div>
-        <label>Notes (optional)</label>
+        <label>Observações (opcional)</label>
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
         />
       </div>
 
-      <button type="submit">Schedule</button>
+      <button type="submit">Agendar</button>
     </form>
   )
 }

@@ -30,7 +30,7 @@ function App() {
     <div className="app">
       <header>
         <h1>HairDay</h1>
-        <p>Appointments</p>
+        <p>Agendamentos</p>
       </header>
 
       <main className="main">
