@@ -11,9 +11,22 @@ export function AppointmentForm(props: Props) {
   const [data, setData] = useState('')
   const [horario, setHorario] = useState('')
   const [observacoes, setObservacoes] = useState('')
+  const [erroData, setErroData] = useState('')
+
+  const agora = new Date()
+  const hoje = agora.toISOString().slice(0, 10)
+  const horarioMin =
+    String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0')
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const dataAgendamento = new Date(data + 'T' + horario)
+    const agoraSubmit = new Date()
+    if (dataAgendamento.getTime() <= agoraSubmit.getTime()) {
+      setErroData('A data e o horário não podem ser anteriores ao momento atual.')
+      return
+    }
+    setErroData('')
     props.onAdd(nome, servico, data, horario, observacoes)
     // limpar os campos depois de enviar
     setNome('')
@@ -55,9 +68,14 @@ export function AppointmentForm(props: Props) {
         <input
           type="date"
           value={data}
-          onChange={(e) => setData(e.target.value)}
+          min={hoje}
+          onChange={(e) => {
+            setData(e.target.value)
+            setErroData('')
+          }}
           required
         />
+        {erroData && <p className="erro">{erroData}</p>}
       </div>
 
       <div>
@@ -65,7 +83,11 @@ export function AppointmentForm(props: Props) {
         <input
           type="time"
           value={horario}
-          onChange={(e) => setHorario(e.target.value)}
+          min={data === hoje ? horarioMin : undefined}
+          onChange={(e) => {
+            setHorario(e.target.value)
+            setErroData('')
+          }}
           required
         />
       </div>

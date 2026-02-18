@@ -22,6 +22,12 @@
   color: #555;
 }
 
+.formulario .erro {
+  color: red;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
 .formulario button {
   margin-top: 10px;
   background-color: #4a90d9;
