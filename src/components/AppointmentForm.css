@@ -11,6 +11,26 @@
   color: #333;
 }
 
+.form .business-hours {
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  font-size: 14px;
+  color: #555;
+}
+
+.form .business-hours strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.form .business-hours p {
+  margin: 4px 0 0 0;
+}
+
 .form div {
   margin-bottom: 15px;
 }

@@ -34,7 +34,7 @@ function App() {
       </header>
 
       <main className="main">
-        <AppointmentForm onAdd={handleAddAppointment} />
+        <AppointmentForm appointments={appointments} onAdd={handleAddAppointment} />
         <AppointmentList list={appointments} onRemove={handleRemoveAppointment} />
       </main>
     </div>
