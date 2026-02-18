@@ -22,21 +22,49 @@ export function AppointmentForm(props: Props) {
   const [time, setTime] = useState('')
   const [notes, setNotes] = useState('')
   const [dateError, setDateError] = useState('')
+  const [timeError, setTimeError] = useState('')
 
   const now = new Date()
   const today = now.toISOString().slice(0, 10)
   const minTime =
     String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')
 
+  function handleDateBlur() {
+    if (!date) return
+    const todayNow = new Date().toISOString().slice(0, 10)
+    if (date < todayNow) {
+      setDateError('A data não pode ser anterior a hoje.')
+    } else {
+      setDateError('')
+    }
+  }
+
+  function handleTimeBlur() {
+    if (!date || !time) return
+    const appointmentDateTime = new Date(date + 'T' + time)
+    const now = new Date()
+    if (appointmentDateTime.getTime() <= now.getTime()) {
+      setTimeError('Não é permitido agendar atendimentos para horários anteriores à hora atual.')
+    } else {
+      setTimeError('')
+    }
+  }
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const todayStr = new Date().toISOString().slice(0, 10)
     const appointmentDateTime = new Date(date + 'T' + time)
     const nowSubmit = new Date()
+    if (date < todayStr) {
+      setDateError('A data não pode ser anterior a hoje.')
+      return
+    }
     if (appointmentDateTime.getTime() <= nowSubmit.getTime()) {
-      setDateError('A data e o horário não podem ser anteriores ao momento atual.')
+      setTimeError('Não é permitido agendar atendimentos para horários anteriores à hora atual.')
       return
     }
     setDateError('')
+    setTimeError('')
     props.onAdd(clientName, service, date, time, notes)
     setClientName('')
     setService(SERVICES[0])
@@ -79,7 +107,9 @@ export function AppointmentForm(props: Props) {
           onChange={(e) => {
             setDate(e.target.value)
             setDateError('')
+            setTimeError('')
           }}
+          onBlur={handleDateBlur}
           required
         />
         {dateError && <p className="error">{dateError}</p>}
@@ -93,10 +123,12 @@ export function AppointmentForm(props: Props) {
           min={date === today ? minTime : undefined}
           onChange={(e) => {
             setTime(e.target.value)
-            setDateError('')
+            setTimeError('')
           }}
+          onBlur={handleTimeBlur}
           required
         />
+        {timeError && <p className="error">{timeError}</p>}
       </div>
 
       <div>
