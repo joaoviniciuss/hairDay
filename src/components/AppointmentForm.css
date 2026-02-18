@@ -1,40 +1,40 @@
-.formulario {
+.form {
   background: white;
   padding: 20px;
   border-radius: 8px;
   border: 1px solid #ddd;
 }
 
-.formulario h2 {
+.form h2 {
   margin: 0 0 20px 0;
   font-size: 18px;
   color: #333;
 }
 
-.formulario div {
+.form div {
   margin-bottom: 15px;
 }
 
-.formulario label {
+.form label {
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
   color: #555;
 }
 
-.formulario .erro {
+.form .error {
   color: red;
   font-size: 14px;
   margin-top: 4px;
 }
 
-.formulario button {
+.form button {
   margin-top: 10px;
   background-color: #4a90d9;
   color: white;
   border: none;
 }
 
-.formulario button:hover {
+.form button:hover {
   background-color: #357abd;
 }

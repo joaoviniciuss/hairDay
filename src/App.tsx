@@ -7,35 +7,35 @@ import './App.css'
 function App() {
   const [appointments, setAppointments] = useState<Appointment[]>([])
 
-  function handleAddAppointment(nome: string, servico: string, data: string, horario: string, observacoes: string) {
-    const novoAgendamento: Appointment = {
+  function handleAddAppointment(name: string, service: string, date: string, time: string, notes: string) {
+    const newAppointment: Appointment = {
       id: String(Date.now()),
-      clientName: nome,
-      service: servico,
-      date: data,
-      time: horario,
-      notes: observacoes,
+      clientName: name,
+      service,
+      date,
+      time,
+      notes,
     }
-    setAppointments([...appointments, novoAgendamento])
+    setAppointments([...appointments, newAppointment])
   }
 
   function handleRemoveAppointment(id: string) {
-    const novaLista = appointments.filter(function (item) {
+    const filteredList = appointments.filter(function (item) {
       return item.id !== id
     })
-    setAppointments(novaLista)
+    setAppointments(filteredList)
   }
 
   return (
     <div className="app">
       <header>
         <h1>HairDay</h1>
-        <p>Agendamentos</p>
+        <p>Appointments</p>
       </header>
 
       <main className="main">
         <AppointmentForm onAdd={handleAddAppointment} />
-        <AppointmentList lista={appointments} onRemove={handleRemoveAppointment} />
+        <AppointmentList list={appointments} onRemove={handleRemoveAppointment} />
       </main>
     </div>
   )

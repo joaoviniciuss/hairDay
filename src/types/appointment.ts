@@ -1,4 +1,3 @@
-// tipo do agendamento
 export interface Appointment {
   id: string
   clientName: string

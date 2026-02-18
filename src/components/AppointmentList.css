@@ -1,23 +1,23 @@
-.lista {
+.list {
   background: white;
   padding: 20px;
   border-radius: 8px;
   border: 1px solid #ddd;
 }
 
-.lista h2 {
+.list h2 {
   margin: 0 0 15px 0;
   font-size: 18px;
   color: #333;
 }
 
-.lista ul {
+.list ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.item-lista {
+.list-item {
   border: 1px solid #eee;
   padding: 15px;
   margin-bottom: 10px;
@@ -27,29 +27,29 @@
   align-items: flex-start;
 }
 
-.item-lista div p {
+.list-item div p {
   margin: 5px 0 0 0;
   font-size: 14px;
   color: #666;
 }
 
-.item-lista .observacoes {
+.list-item .notes {
   font-style: italic;
   margin-top: 8px;
 }
 
-.item-lista button {
+.list-item button {
   background-color: #dc3545;
   color: white;
   border: none;
   flex-shrink: 0;
 }
 
-.item-lista button:hover {
+.list-item button:hover {
   background-color: #c82333;
 }
 
-.lista-vazia {
+.list-empty {
   background: white;
   padding: 20px;
   border-radius: 8px;

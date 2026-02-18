@@ -26,13 +26,13 @@
   flex-wrap: wrap;
 }
 
-.main .formulario {
+.main .form {
   flex: 1;
   min-width: 280px;
 }
 
-.main .lista,
-.main .lista-vazia {
+.main .list,
+.main .list-empty {
   flex: 1;
   min-width: 280px;
 }
